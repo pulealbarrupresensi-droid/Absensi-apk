@@ -14,11 +14,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Cek file web (www/index.html)
+      - name: Siapkan folder www untuk Capacitor
         run: |
           ls -la
-          ls -la www || true
-          test -f www/index.html
+          test -f index.html
+          mkdir -p www
+          cp index.html www/index.html
+          ls -la www/index.html
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,7 +35,7 @@ jobs:
 
       - name: Install dependencies & add Android platform
         run: |
-          npm ci || npm install
+          npm install
           npx cap add android
           npx cap copy android
 
